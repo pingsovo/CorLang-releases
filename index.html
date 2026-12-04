@@ -1,4 +1,319 @@
 <!doctype html>
+<html lang="th">
+<head>
 <meta charset="utf-8">
-<title>CorLang updates</title>
-<p>This site holds the update feed for CorLang. There is nothing to open here.</p>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CorLang — พิมพ์ผิดแป้น แก้ให้เอง</title>
+<meta name="description" content="แอปบนแถบเมนู Mac ที่เปลี่ยนคำที่เผลอพิมพ์ผิดแป้น ไทย ↔ อังกฤษ ให้อัตโนมัติ ทำงานในเครื่อง ไม่ส่งสิ่งที่พิมพ์ออกไปไหน">
+<meta property="og:title" content="CorLang">
+<meta property="og:description" content="พิมพ์ผิดแป้น ไทย ↔ อังกฤษ แก้ให้เองระหว่างพิมพ์ บน Mac">
+<meta property="og:url" content="https://corlang.pingsovo.com/">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --plum: #4A2545; --plum-2: #5C3057; --peach: #F6B59A; --cream: #FBF3EC;
+    --bg: #FBF3EC; --bg-2: #FFFFFF; --text: #2B1628; --muted: #6F5A6B; --line: #E8DCD3;
+    --accent: #4A2545; --accent-text: #FBF3EC; --glow: rgba(246,181,154,.45);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1E1020; --bg-2: #2A1729; --text: #FBF3EC; --muted: #C4B0BF; --line: #3D2A3B;
+      --accent: #F6B59A; --accent-text: #2B1628; --glow: rgba(246,181,154,.25);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Sukhumvit Set", "SF Pro Text",
+      "Helvetica Neue", "Noto Sans Thai", "Leelawadee UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  html[lang="th"] .en, html[lang="en"] .th { display: none !important; }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; text-decoration: none; }
+  .brand img { width: 32px; height: 32px; }
+  .navlinks { display: flex; gap: 20px; align-items: center; font-size: 15px; }
+  .navlinks a { text-decoration: none; color: var(--muted); }
+  .navlinks a:hover { color: var(--text); }
+  .lang { border: 1px solid var(--line); background: transparent; color: var(--text);
+    border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+
+  .hero { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: 48px; align-items: center; padding: 56px 0 72px; }
+  .hero h1 { font-size: clamp(38px, 5.4vw, 60px); line-height: 1.12; margin: 0 0 18px; letter-spacing: -0.01em; }
+  .hero h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--glow) 62%); }
+  .hero p.lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px;
+    font-weight: 600; text-decoration: none; border: 1px solid var(--line); }
+  .btn.primary { background: var(--accent); color: var(--accent-text); border-color: transparent; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.ghost:hover { background: var(--bg-2); }
+  .req { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
+  .demo { background: var(--bg-2); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: 0 24px 60px -24px rgba(74,37,69,.35); overflow: hidden; }
+  .demo .bar { display: flex; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .demo .bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+  .demo .bar i:nth-child(1) { background: #FF5F57; } .demo .bar i:nth-child(2) { background: #FEBC2E; } .demo .bar i:nth-child(3) { background: #28C840; }
+  .demo .body { padding: 28px 26px 30px; min-height: 230px; }
+  .demo .label { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .demo .typed { font-size: 30px; min-height: 48px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .demo .typed .w { color: #C2410C; text-decoration: underline wavy rgba(194,65,12,.6); text-underline-offset: 6px; }
+  .demo .typed .r { background: var(--glow); border-radius: 6px; padding: 0 3px; transition: background .8s; }
+  .demo .typed .r.done { background: transparent; }
+  .caret { display: inline-block; width: 2px; height: 1.05em; background: var(--text); vertical-align: -0.15em; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .demo .kb { margin-top: 22px; display: flex; gap: 8px; font-size: 13px; color: var(--muted); align-items: center; }
+  .chip { border: 1px solid var(--line); border-radius: 6px; padding: 1px 8px; }
+
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(28px, 3.4vw, 38px); line-height: 1.2; margin: 0 0 12px; }
+  .sub { color: var(--muted); margin: 0 0 36px; max-width: 40em; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .card .ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+    background: var(--glow); margin-bottom: 14px; }
+  .card .ic svg { width: 20px; height: 20px; stroke: var(--text); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  .privacy { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .checks li { display: flex; gap: 12px; }
+  .checks li::before { content: ""; flex: none; width: 22px; height: 22px; margin-top: 3px; border-radius: 50%;
+    background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF3EC' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat; }
+  @media (prefers-color-scheme: dark) {
+    .checks li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B1628' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E"); }
+  }
+  .note { background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; padding: 22px; color: var(--muted); font-size: 15.5px; }
+  .note strong { color: var(--text); }
+
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  ol.steps li { counter-increment: s; background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; padding: 22px; font-size: 15.5px; }
+  ol.steps li::before { content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--accent); color: var(--accent-text); font-weight: 700; margin-bottom: 12px; }
+  ol.steps b { display: block; font-size: 17px; margin-bottom: 4px; }
+  ol.steps span { color: var(--muted); }
+  code, kbd { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; background: var(--glow); padding: 1px 6px; border-radius: 6px; }
+
+  .final { text-align: center; }
+  .final .cta { justify-content: center; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .hero, .privacy { grid-template-columns: minmax(0,1fr); }
+    .grid { grid-template-columns: 1fr 1fr; }
+    ol.steps { grid-template-columns: 1fr 1fr; }
+    .navlinks a { display: none; }
+  }
+  @media (max-width: 560px) { .grid, ol.steps { grid-template-columns: minmax(0,1fr); } .hero { padding-top: 24px; } }
+  @media (prefers-reduced-motion: reduce) { .caret { animation: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#"><img src="icon.svg" alt="">CorLang</a>
+    <div class="navlinks">
+      <a href="#features"><span class="th">ความสามารถ</span><span class="en">Features</span></a>
+      <a href="#privacy"><span class="th">ความเป็นส่วนตัว</span><span class="en">Privacy</span></a>
+      <a href="#install"><span class="th">วิธีติดตั้ง</span><span class="en">Install</span></a>
+      <button class="lang" id="lang" type="button" aria-label="Switch language">EN</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>
+        <span class="th">ลืมเปลี่ยนแป้น?<br><em>CorLang แก้ให้เอง</em></span>
+        <span class="en">Wrong keyboard?<br><em>CorLang fixes it.</em></span>
+      </h1>
+      <p class="lead">
+        <span class="th">แอปบนแถบเมนู Mac ที่เปลี่ยนคำที่เผลอพิมพ์ผิดแป้น ไทย ↔ อังกฤษ ให้ทันทีระหว่างพิมพ์ ไม่ต้องลบแล้วพิมพ์ใหม่ ทำงานในเครื่องทั้งหมด</span>
+        <span class="en">A Mac menu-bar app that turns words typed on the wrong layout, Thai ↔ English, into what you meant, as you type. No deleting and retyping. Everything runs on your Mac.</span>
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/pingsovo/CorLang-releases/releases/latest">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+          <span class="th">ดาวน์โหลดรุ่นล่าสุด</span><span class="en">Download the latest</span>
+        </a>
+        <a class="btn ghost" href="#install"><span class="th">วิธีติดตั้ง</span><span class="en">How to install</span></a>
+      </div>
+      <div class="req">
+        <span class="th">ฟรี · Mac ชิป Apple silicon · macOS 13 ขึ้นไป</span>
+        <span class="en">Free · Apple silicon Mac · macOS 13 or later</span>
+      </div>
+    </div>
+
+    <div class="demo" aria-label="Typing demo">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="body">
+        <div class="label"><span class="th">พิมพ์ตอนแป้นผิดภาษา</span><span class="en">Typed on the wrong layout</span></div>
+        <div class="typed" id="typed"><span class="r done">สวัสดี</span> <span class="r done">good</span> <span class="r done">กินข้าว</span></div>
+        <div class="kb">
+          <span class="th">แป้นตอนนี้</span><span class="en">Keyboard now</span>
+          <span class="chip" id="kb">ABC</span>
+          <span id="hint"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <h2><span class="th">เขียนต่อได้เลย ไม่ต้องหยุดแก้</span><span class="en">Keep writing. No stopping to fix.</span></h2>
+    <p class="sub">
+      <span class="th">CorLang อ่านคำที่กำลังพิมพ์ ถ้าเห็นว่าพิมพ์ผิดแป้น ก็เปลี่ยนเป็นภาษาที่ตั้งใจและสลับแป้นให้ด้วย</span>
+      <span class="en">CorLang reads the word you are typing. When it was typed on the wrong layout, it swaps in the language you meant and switches the keyboard too.</span>
+    </p>
+    <div class="grid">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 14l3 3-3 3"/></svg></div>
+        <h3><span class="th">แก้ระหว่างพิมพ์</span><span class="en">Fixes as you type</span></h3>
+        <p><span class="th">ไทยที่พิมพ์ตอนเป็นแป้นอังกฤษ หรืออังกฤษที่พิมพ์ตอนเป็นแป้นไทย เปลี่ยนให้ทันที</span><span class="en">Thai typed on the English layout, or English typed on the Thai one, is changed right away.</span></p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></div>
+        <h3><span class="th">ย้อนได้ทุกครั้ง</span><span class="en">Undo any time</span></h3>
+        <p><span class="th">แก้ผิดใจ กดย้อนจากเมนูหรือปุ่มลัด แล้ว CorLang จะจำไว้ไม่เปลี่ยนคำนั้นอีก</span><span class="en">Not what you meant? Undo from the menu or a shortcut, and CorLang remembers to leave that word alone.</span></p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 00-4 10.5V17h8v-3.5A6 6 0 0012 3z"/><path d="M9 21h6"/></svg></div>
+        <h3><span class="th">เรียนรู้คำของคุณ</span><span class="en">Learns your words</span></h3>
+        <p><span class="th">ชื่อคน ชื่อแบรนด์ ศัพท์เฉพาะที่ใช้บ่อย จะถูกจำไว้ในเครื่อง ปิดได้ทุกเมื่อ</span><span class="en">Names, brands and terms you use often are remembered on your Mac. Switch it off any time.</span></p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
+        <h3><span class="th">เพิ่มคำเองได้</span><span class="en">Your own word lists</span></h3>
+        <p><span class="th">เพิ่มคำที่อยากให้รู้จัก หรือคำที่ห้ามเปลี่ยน ได้จากหน้าตั้งค่า</span><span class="en">Add words CorLang should know, or text it should never change, in Settings.</span></p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15l10-6"/></svg></div>
+        <h3><span class="th">เลือกแอปที่ไม่ให้แก้</span><span class="en">Skip chosen apps</span></h3>
+        <p><span class="th">เช่น Terminal หรือโปรแกรมเขียนโค้ด ใส่ไว้ในรายการ แล้ว CorLang จะไม่ยุ่งเลย</span><span class="en">Put apps such as Terminal or a code editor on the list, and CorLang stays out of them.</span></p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3><span class="th">อัปเดตปลอดภัย</span><span class="en">Safe updates</span></h3>
+        <p><span class="th">เช็กรุ่นใหม่วันละครั้ง ถามก่อนลงทุกครั้ง และไฟล์อัปเดตต้องมีลายเซ็นที่ถูกต้อง</span><span class="en">Checks once a day, asks before installing, and only accepts updates with the right signature.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="privacy">
+      <div>
+        <h2><span class="th">สิ่งที่คุณพิมพ์ อยู่ในเครื่องคุณ</span><span class="en">What you type stays on your Mac</span></h2>
+        <p class="sub">
+          <span class="th">CorLang ต้องได้สิทธิ์ Accessibility เพื่อเห็นแป้นที่กด จึงออกแบบให้เก็บน้อยที่สุด</span>
+          <span class="en">CorLang needs Accessibility permission to see your keys, so it is built to keep as little as possible.</span>
+        </p>
+        <ul class="checks">
+          <li><span class="th">ไม่เก็บประโยค และไม่บันทึกการกดแป้น</span><span class="en">No sentences kept, no keystroke log</span></li>
+          <li><span class="th">ช่องรหัสผ่าน ไม่อ่านเลยสักแป้น</span><span class="en">Password fields: not a single key is read</span></li>
+          <li><span class="th">ไม่ส่งสิ่งที่พิมพ์ออกเน็ต ใช้เน็ตแค่เช็กอัปเดต</span><span class="en">Nothing you type is sent anywhere; the network is used only to check for updates</span></li>
+          <li><span class="th">ไฟล์ log มีแค่ตัวเลขและเวลา</span><span class="en">The log holds counts and times only</span></li>
+        </ul>
+      </div>
+      <div class="note">
+        <span class="th"><strong>บอกตรงๆ:</strong> เพื่อเรียนรู้ CorLang จะจำ "คำเดี่ยว" ที่เจอบ่อยไว้ในเครื่อง (ไม่เคยเก็บสองคำติดกัน) ปิดการเรียนรู้ หรือกด "ล้างสิ่งที่เรียนรู้…" ได้ในหน้าตั้งค่า และควรใส่แอปจัดการรหัสผ่านหรือแอปธนาคารไว้ในรายการแอปที่ไม่ให้แก้</span>
+        <span class="en"><strong>To be clear:</strong> to learn, CorLang remembers single words it sees often, on your Mac (never two words in a row). You can switch learning off or use "Clear what was learned…" in Settings, and it is wise to put password managers and banking apps on the skipped-apps list.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2><span class="th">ติดตั้งใน 4 ขั้น</span><span class="en">Install in 4 steps</span></h2>
+    <p class="sub">
+      <span class="th">ต้องมีแป้นพิมพ์ภาษาไทยในเครื่อง (System Settings › Keyboard › Input Sources)</span>
+      <span class="en">You need a Thai input source (System Settings › Keyboard › Input Sources).</span>
+    </p>
+    <ol class="steps">
+      <li><b><span class="th">ดาวน์โหลด</span><span class="en">Download</span></b>
+        <span class="th">โหลดไฟล์ <code>CorLang-….zip</code> จาก<a href="https://github.com/pingsovo/CorLang-releases/releases/latest">หน้ารุ่นล่าสุด</a> แล้วดับเบิลคลิกแตกไฟล์</span>
+        <span class="en">Get <code>CorLang-….zip</code> from the <a href="https://github.com/pingsovo/CorLang-releases/releases/latest">latest release</a> and double-click to unzip.</span></li>
+      <li><b><span class="th">ย้ายเข้า Applications</span><span class="en">Move to Applications</span></b>
+        <span class="th">ลาก <code>CorLang.app</code> ไปไว้ในโฟลเดอร์ Applications</span>
+        <span class="en">Drag <code>CorLang.app</code> into the Applications folder.</span></li>
+      <li><b><span class="th">อนุญาตให้เปิด</span><span class="en">Allow it to open</span></b>
+        <span class="th">เปิดครั้งแรก macOS จะบล็อก ไปที่ System Settings › Privacy &amp; Security แล้วกด Open Anyway</span>
+        <span class="en">macOS blocks the first open. Go to System Settings › Privacy &amp; Security and click Open Anyway.</span></li>
+      <li><b><span class="th">เปิดสิทธิ์ Accessibility</span><span class="en">Turn on Accessibility</span></b>
+        <span class="th">System Settings › Privacy &amp; Security › Accessibility แล้วเปิดสวิตช์ CorLang</span>
+        <span class="en">System Settings › Privacy &amp; Security › Accessibility, then switch CorLang on.</span></li>
+    </ol>
+  </section>
+
+  <section class="final">
+    <h2><span class="th">พิมพ์ต่อได้เลย ไม่ต้องเหลือบดูแป้น</span><span class="en">Type on. Stop checking the keyboard.</span></h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto">
+      <span class="th">ฟรี สำหรับ Mac ชิป Apple silicon · macOS 13 ขึ้นไป</span>
+      <span class="en">Free for Apple silicon Macs · macOS 13 or later</span>
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/pingsovo/CorLang-releases/releases/latest"><span class="th">ดาวน์โหลด CorLang</span><span class="en">Download CorLang</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <span>CorLang</span>
+    <span>
+      <a href="https://github.com/pingsovo/CorLang-releases/releases"><span class="th">รุ่นทั้งหมด</span><span class="en">All releases</span></a> ·
+      <a href="https://github.com/pingsovo/CorLang-releases/issues"><span class="th">แจ้งปัญหา</span><span class="en">Report a problem</span></a>
+    </span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('lang');
+  function setLang(l) { root.lang = l; btn.textContent = l === 'th' ? 'EN' : 'ไทย'; }
+  var saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+  setLang(saved || ((navigator.language || '').toLowerCase().indexOf('th') === 0 ? 'th' : 'en'));
+  btn.addEventListener('click', function () {
+    var l = root.lang === 'th' ? 'en' : 'th'; setLang(l);
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  });
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Each example: the keys as they come out on the wrong layout, and the word CorLang gives.
+  var words = [
+    { wrong: 'l;ylfu', right: 'สวัสดี', from: 'ABC', to: 'ไทย' },
+    { wrong: 'เนนก', right: 'good', from: 'ไทย', to: 'ABC' },
+    { wrong: 'dbo-hk;', right: 'กินข้าว', from: 'ABC', to: 'ไทย' }
+  ];
+  var typed = document.getElementById('typed'), kb = document.getElementById('kb');
+  var seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter('th', { granularity: 'grapheme' }) : null;
+  function chars(s) { return seg ? Array.from(seg.segment(s), function (x) { return x.segment; }) : Array.from(s); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  var caret = el('span', 'caret');
+
+  async function run() {
+    for (;;) {
+      typed.textContent = ''; typed.appendChild(caret);
+      for (var i = 0; i < words.length; i++) {
+        var w = words[i]; kb.textContent = w.from;
+        var span = el('span', 'w'); typed.insertBefore(span, caret);
+        var cs = chars(w.wrong);
+        for (var c = 0; c < cs.length; c++) { span.textContent += cs[c]; await wait(110 + Math.random() * 70); }
+        await wait(260);
+        typed.insertBefore(document.createTextNode(' '), caret);
+        await wait(240);
+        span.className = 'r'; span.textContent = w.right; kb.textContent = w.to;
+        await wait(900); span.className = 'r done';
+        await wait(300);
+      }
+      await wait(2200);
+    }
+  }
+  run();
+})();
+</script>
+</body>
+</html>
