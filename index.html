@@ -13,112 +13,171 @@
 <style>
   :root {
     --plum: #4A2545; --plum-2: #5C3057; --peach: #F6B59A; --cream: #FBF3EC;
-    --bg: #FBF3EC; --bg-2: #FFFFFF; --text: #2B1628; --muted: #6F5A6B; --line: #E8DCD3;
-    --accent: #4A2545; --accent-text: #FBF3EC; --glow: rgba(246,181,154,.45);
+    --bg: #F6EFE6; --bg-2: #FBF3EC; --text: #2B1628; --muted: #6F5A6B; --line: #E4D5C8;
+    --accent: #4A2545; --accent-text: #FBF3EC; --mark: #F3C7B4;
+    --shadow: 0 22px 50px -28px rgba(74, 37, 69, .45);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #1E1020; --bg-2: #2A1729; --text: #FBF3EC; --muted: #C4B0BF; --line: #3D2A3B;
-      --accent: #F6B59A; --accent-text: #2B1628; --glow: rgba(246,181,154,.25);
+      --bg: #1A1219; --bg-2: #2C1E28; --text: #FBF3EC; --muted: #C4B0BF; --line: #4A3344;
+      --accent: #F6B59A; --accent-text: #2B1628; --mark: rgba(246, 181, 154, .28);
+      --shadow: 0 22px 50px -28px rgba(0, 0, 0, .55);
     }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0; background: var(--bg); color: var(--text);
-    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Sukhumvit Set", "SF Pro Text",
-      "Helvetica Neue", "Noto Sans Thai", "Leelawadee UI", sans-serif;
+    font: 17px/1.65 "Sukhumvit Set", "SF Pro Text", "Avenir Next", "Thonburi", "Leelawadee UI", sans-serif;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 5;
+    opacity: .07;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>");
+    mix-blend-mode: multiply;
+  }
+  @media (prefers-color-scheme: dark) { body::before { opacity: .12; mix-blend-mode: soft-light; } }
   html[lang="th"] .en, html[lang="en"] .th { display: none !important; }
   a { color: inherit; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
 
-  nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; text-decoration: none; }
-  .brand img { width: 32px; height: 32px; }
-  .navlinks { display: flex; gap: 20px; align-items: center; font-size: 15px; }
+  nav {
+    position: sticky; top: 0; z-index: 4;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(14px);
+    box-shadow: inset 0 -1px 0 var(--line), inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  nav .bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 17px; letter-spacing: -0.02em; text-decoration: none; }
+  .brand img { width: 28px; height: 28px; }
+  .navlinks { display: flex; gap: 22px; align-items: center; font-size: 14.5px; }
   .navlinks a { text-decoration: none; color: var(--muted); }
   .navlinks a:hover { color: var(--text); }
-  .lang { border: 1px solid var(--line); background: transparent; color: var(--text);
-    border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+  .lang {
+    border: 1px solid var(--line); background: var(--bg-2); color: var(--text);
+    border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer;
+  }
+  .lang:active { transform: scale(0.98); }
 
-  .hero { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: 48px; align-items: center; padding: 56px 0 72px; }
-  .hero h1 { font-size: clamp(38px, 5.4vw, 60px); line-height: 1.12; margin: 0 0 18px; letter-spacing: -0.01em; }
-  .hero h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--glow) 62%); }
-  .hero p.lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+    column-gap: 64px; align-items: center;
+    padding: 64px 0 96px;
+  }
+  .kicker { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
+  .hero h1 {
+    font-size: clamp(40px, 4.6vw, 60px); line-height: 1.22; margin: 0 0 20px;
+    letter-spacing: -0.03em; font-weight: 650; max-width: 16em;
+  }
+  html[lang="en"] .hero h1 { letter-spacing: -0.04em; line-height: 1.05; }
+  .hero h1 em {
+    font-style: normal;
+    background-image: linear-gradient(var(--mark), var(--mark));
+    background-repeat: no-repeat;
+    background-size: 100% .22em;
+    background-position: 0 92%;
+  }
+  .hero p.lead { font-size: 18px; color: var(--muted); margin: 0 0 28px; max-width: 36em; overflow-wrap: anywhere; }
   .cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px;
-    font-weight: 600; text-decoration: none; border: 1px solid var(--line); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px;
+    font-weight: 600; text-decoration: none; border: 1px solid var(--line); background: transparent;
+    transition: transform .35s cubic-bezier(.16,1,.3,1), background .35s cubic-bezier(.16,1,.3,1);
+    will-change: transform;
+  }
   .btn.primary { background: var(--accent); color: var(--accent-text); border-color: transparent; }
-  .btn.primary:hover { filter: brightness(1.08); }
-  .btn.ghost:hover { background: var(--bg-2); }
-  .req { margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .btn:hover { background: color-mix(in srgb, var(--bg-2) 70%, var(--line)); }
+  .btn.primary:hover { background: var(--plum-2); }
+  .btn:active { transform: scale(0.98); }
+  .req { margin-top: 16px; font-size: 13.5px; color: var(--muted); }
 
-  .demo { background: var(--bg-2); border: 1px solid var(--line); border-radius: 18px;
-    box-shadow: 0 24px 60px -24px rgba(74,37,69,.35); overflow: hidden; }
-  .demo .bar { display: flex; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
-  .demo .bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
-  .demo .bar i:nth-child(1) { background: #FF5F57; } .demo .bar i:nth-child(2) { background: #FEBC2E; } .demo .bar i:nth-child(3) { background: #28C840; }
-  .demo .body { padding: 28px 26px 30px; min-height: 230px; }
-  .demo .label { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-  .demo .typed { font-size: 30px; min-height: 48px; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .demo .typed .w { color: #C2410C; text-decoration: underline wavy rgba(194,65,12,.6); text-underline-offset: 6px; }
-  .demo .typed .r { background: var(--glow); border-radius: 6px; padding: 0 3px; transition: background .8s; }
+  .demo {
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: 22px;
+    box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.45);
+    overflow: hidden; margin-top: 36px;
+  }
+  .menubar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  .menubar b { color: var(--text); font-weight: 650; letter-spacing: -0.02em; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--peach); display: inline-block; margin-right: 6px; animation: pulse 2.8s cubic-bezier(.16,1,.3,1) infinite; }
+  .demo .body { padding: 26px 22px 24px; min-height: 220px; }
+  .demo .label { font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .demo .typed { font-size: 32px; line-height: 1.35; min-height: 52px; white-space: pre-wrap; overflow-wrap: anywhere; letter-spacing: -0.02em; }
+  .demo .typed .w { color: #9A3412; text-decoration: underline wavy rgba(154, 52, 18, .55); text-underline-offset: 7px; }
+  .demo .typed .r { background: var(--mark); border-radius: 4px; padding: 0 3px; }
   .demo .typed .r.done { background: transparent; }
-  .caret { display: inline-block; width: 2px; height: 1.05em; background: var(--text); vertical-align: -0.15em; animation: blink 1s steps(1) infinite; }
+  .caret { display: inline-block; width: 2px; height: 1.05em; background: var(--text); vertical-align: -0.12em; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
-  .demo .kb { margin-top: 22px; display: flex; gap: 8px; font-size: 13px; color: var(--muted); align-items: center; }
-  .chip { border: 1px solid var(--line); border-radius: 6px; padding: 1px 8px; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .hero > * { animation: rise .8s cubic-bezier(.16,1,.3,1) both; }
+  .hero > :nth-child(2) { animation-delay: .1s; }
+  .demo .kb { margin-top: 26px; display: flex; gap: 8px; font-size: 13px; color: var(--muted); align-items: center; flex-wrap: wrap; }
+  .chip { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; color: var(--text); background: var(--bg); }
 
-  section { padding: 64px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: clamp(28px, 3.4vw, 38px); line-height: 1.2; margin: 0 0 12px; }
-  .sub { color: var(--muted); margin: 0 0 36px; max-width: 40em; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .card { background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
-  .card .ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
-    background: var(--glow); margin-bottom: 14px; }
-  .card .ic svg { width: 20px; height: 20px; stroke: var(--text); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .card h3 { margin: 0 0 6px; font-size: 18px; }
-  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  section { padding: 88px 0; }
+  h2 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.25; letter-spacing: -0.03em; margin: 0 0 12px; font-weight: 650; max-width: 16em; }
+  .sub { color: var(--muted); margin: 0 0 40px; max-width: 42em; }
 
-  .privacy { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
-  .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-  .checks li { display: flex; gap: 12px; }
-  .checks li::before { content: ""; flex: none; width: 22px; height: 22px; margin-top: 3px; border-radius: 50%;
-    background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF3EC' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat; }
+  .feats { display: grid; grid-template-columns: 1.15fr .85fr; column-gap: 72px; align-items: start; }
+  .col.late { margin-top: 72px; }
+  .feat { padding: 22px 0 24px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 36px 1fr; gap: 8px 14px; }
+  .feat svg { width: 22px; height: 22px; stroke: var(--text); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; margin-top: 4px; }
+  .feat h3 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -0.02em; }
+  .feat p { margin: 4px 0 0; color: var(--muted); font-size: 15.5px; grid-column: 2; }
+
+  .privacy { display: grid; grid-template-columns: 1.15fr .85fr; gap: 64px; align-items: start; }
+  .checks { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 0; }
+  .checks li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .checks li::before { content: ""; width: 18px; height: 18px; margin-top: 4px; border-radius: 50%;
+    background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF3EC' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat; }
   @media (prefers-color-scheme: dark) {
     .checks li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B1628' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E"); }
   }
-  .note { background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; padding: 22px; color: var(--muted); font-size: 15.5px; }
+  .note {
+    margin-top: 64px; padding: 8px 0 8px 18px; border-left: 3px solid var(--peach);
+    color: var(--muted); font-size: 15.5px;
+  }
   .note strong { color: var(--text); }
 
-  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-  ol.steps li { counter-increment: s; background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; padding: 22px; font-size: 15.5px; }
-  ol.steps li::before { content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
-    background: var(--accent); color: var(--accent-text); font-weight: 700; margin-bottom: 12px; }
-  ol.steps b { display: block; font-size: 17px; margin-bottom: 4px; }
+  ol.steps { list-style: none; padding: 0; margin: 8px 0 0; max-width: 760px; }
+  ol.steps li { display: grid; grid-template-columns: 52px 1fr; gap: 8px 18px; padding: 20px 0; border-top: 1px solid var(--line); }
+  ol.steps li::before { content: counter(s); counter-increment: s; font-variant-numeric: tabular-nums; font-weight: 650; color: var(--accent); font-size: 15px; padding-top: 2px; }
+  ol.steps { counter-reset: s; }
+  ol.steps b { display: block; font-size: 17px; letter-spacing: -0.02em; }
   ol.steps span { color: var(--muted); }
-  code, kbd { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; background: var(--glow); padding: 1px 6px; border-radius: 6px; }
+  code, kbd { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .88em; background: var(--mark); padding: 1px 6px; border-radius: 5px; }
 
-  .final { text-align: center; }
-  .final .cta { justify-content: center; }
-  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .final { padding-bottom: 40px; }
+  .final h2 { max-width: 14em; }
+  footer { border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   footer a { color: var(--muted); }
 
   @media (max-width: 860px) {
-    .hero, .privacy { grid-template-columns: minmax(0,1fr); }
-    .grid { grid-template-columns: 1fr 1fr; }
-    ol.steps { grid-template-columns: 1fr 1fr; }
+    .hero, .privacy, .feats { grid-template-columns: minmax(0, 1fr); }
+    .hero { padding: 28px 0 56px; align-items: start; }
+    .demo { margin-top: 8px; }
+    .col.late, .note { margin-top: 0; }
     .navlinks a { display: none; }
+    .hero h1 { max-width: none; }
   }
-  @media (max-width: 560px) { .grid, ol.steps { grid-template-columns: minmax(0,1fr); } .hero { padding-top: 24px; } }
-  @media (prefers-reduced-motion: reduce) { .caret { animation: none; } html { scroll-behavior: auto; } }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 18px; }
+    .hero h1 { font-size: 34px; max-width: none; }
+    .hero p.lead { font-size: 16px; }
+    .feat { grid-template-columns: 28px 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .caret, .dot, .hero > * { animation: none; }
+    html { scroll-behavior: auto; }
+    .demo { margin-top: 0; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav>
+<nav>
+  <div class="wrap bar">
     <a class="brand" href="#"><img src="icon.svg" alt="">CorLang</a>
     <div class="navlinks">
       <a href="#features"><span class="th">ความสามารถ</span><span class="en">Features</span></a>
@@ -126,10 +185,15 @@
       <a href="#install"><span class="th">วิธีติดตั้ง</span><span class="en">Install</span></a>
       <button class="lang" id="lang" type="button" aria-label="Switch language">EN</button>
     </div>
-  </nav>
-
+  </div>
+</nav>
+<div class="wrap">
   <header class="hero">
     <div>
+      <p class="kicker">
+        <span class="th">ฟรี · Mac ชิป Apple silicon · macOS 13 ขึ้นไป</span>
+        <span class="en">Free · Apple silicon Mac · macOS 13 or later</span>
+      </p>
       <h1>
         <span class="th">ลืมเปลี่ยนแป้น?<br><em>CorLang แก้ให้เอง</em></span>
         <span class="en">Wrong keyboard?<br><em>CorLang fixes it.</em></span>
@@ -145,14 +209,10 @@
         </a>
         <a class="btn ghost" href="#install"><span class="th">วิธีติดตั้ง</span><span class="en">How to install</span></a>
       </div>
-      <div class="req">
-        <span class="th">ฟรี · Mac ชิป Apple silicon · macOS 13 ขึ้นไป</span>
-        <span class="en">Free · Apple silicon Mac · macOS 13 or later</span>
-      </div>
     </div>
 
     <div class="demo" aria-label="Typing demo">
-      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="menubar"><span><i class="dot"></i>CorLang</span></div>
       <div class="body">
         <div class="label"><span class="th">พิมพ์ตอนแป้นผิดภาษา</span><span class="en">Typed on the wrong layout</span></div>
         <div class="typed" id="typed"><span class="r done">สวัสดี</span> <span class="r done">good</span> <span class="r done">กินข้าว</span></div>
@@ -171,36 +231,40 @@
       <span class="th">CorLang อ่านคำที่กำลังพิมพ์ ถ้าเห็นว่าพิมพ์ผิดแป้น ก็เปลี่ยนเป็นภาษาที่ตั้งใจและสลับแป้นให้ด้วย</span>
       <span class="en">CorLang reads the word you are typing. When it was typed on the wrong layout, it swaps in the language you meant and switches the keyboard too.</span>
     </p>
-    <div class="grid">
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 14l3 3-3 3"/></svg></div>
-        <h3><span class="th">แก้ระหว่างพิมพ์</span><span class="en">Fixes as you type</span></h3>
-        <p><span class="th">ไทยที่พิมพ์ตอนเป็นแป้นอังกฤษ หรืออังกฤษที่พิมพ์ตอนเป็นแป้นไทย เปลี่ยนให้ทันที</span><span class="en">Thai typed on the English layout, or English typed on the Thai one, is changed right away.</span></p>
+    <div class="feats">
+      <div class="col">
+        <div class="feat">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 14l3 3-3 3"/></svg>
+          <h3><span class="th">แก้ระหว่างพิมพ์</span><span class="en">Fixes as you type</span></h3>
+          <p><span class="th">ไทยที่พิมพ์ตอนเป็นแป้นอังกฤษ หรืออังกฤษที่พิมพ์ตอนเป็นแป้นไทย เปลี่ยนให้ทันที</span><span class="en">Thai typed on the English layout, or English typed on the Thai one, is changed right away.</span></p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>
+          <h3><span class="th">ย้อนได้ทุกครั้ง</span><span class="en">Undo any time</span></h3>
+          <p><span class="th">แก้ผิดใจ กดย้อนจากเมนูหรือปุ่มลัด แล้ว CorLang จะจำไว้ไม่เปลี่ยนคำนั้นอีก</span><span class="en">Not what you meant? Undo from the menu or a shortcut, and CorLang remembers to leave that word alone.</span></p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 00-4 10.5V17h8v-3.5A6 6 0 0012 3z"/><path d="M9 21h6"/></svg>
+          <h3><span class="th">เรียนรู้คำของคุณ</span><span class="en">Learns your words</span></h3>
+          <p><span class="th">ชื่อคน ชื่อแบรนด์ ศัพท์เฉพาะที่ใช้บ่อย จะถูกจำไว้ในเครื่อง ปิดได้ทุกเมื่อ</span><span class="en">Names, brands and terms you use often are remembered on your Mac. Switch it off any time.</span></p>
+        </div>
       </div>
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></div>
-        <h3><span class="th">ย้อนได้ทุกครั้ง</span><span class="en">Undo any time</span></h3>
-        <p><span class="th">แก้ผิดใจ กดย้อนจากเมนูหรือปุ่มลัด แล้ว CorLang จะจำไว้ไม่เปลี่ยนคำนั้นอีก</span><span class="en">Not what you meant? Undo from the menu or a shortcut, and CorLang remembers to leave that word alone.</span></p>
-      </div>
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 00-4 10.5V17h8v-3.5A6 6 0 0012 3z"/><path d="M9 21h6"/></svg></div>
-        <h3><span class="th">เรียนรู้คำของคุณ</span><span class="en">Learns your words</span></h3>
-        <p><span class="th">ชื่อคน ชื่อแบรนด์ ศัพท์เฉพาะที่ใช้บ่อย จะถูกจำไว้ในเครื่อง ปิดได้ทุกเมื่อ</span><span class="en">Names, brands and terms you use often are remembered on your Mac. Switch it off any time.</span></p>
-      </div>
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
-        <h3><span class="th">เพิ่มคำเองได้</span><span class="en">Your own word lists</span></h3>
-        <p><span class="th">เพิ่มคำที่อยากให้รู้จัก หรือคำที่ห้ามเปลี่ยน ได้จากหน้าตั้งค่า</span><span class="en">Add words CorLang should know, or text it should never change, in Settings.</span></p>
-      </div>
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15l10-6"/></svg></div>
-        <h3><span class="th">เลือกแอปที่ไม่ให้แก้</span><span class="en">Skip chosen apps</span></h3>
-        <p><span class="th">เช่น Terminal หรือโปรแกรมเขียนโค้ด ใส่ไว้ในรายการ แล้ว CorLang จะไม่ยุ่งเลย</span><span class="en">Put apps such as Terminal or a code editor on the list, and CorLang stays out of them.</span></p>
-      </div>
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3><span class="th">อัปเดตปลอดภัย</span><span class="en">Safe updates</span></h3>
-        <p><span class="th">เช็กรุ่นใหม่วันละครั้ง ถามก่อนลงทุกครั้ง และไฟล์อัปเดตต้องมีลายเซ็นที่ถูกต้อง</span><span class="en">Checks once a day, asks before installing, and only accepts updates with the right signature.</span></p>
+      <div class="col late">
+        <div class="feat">
+          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+          <h3><span class="th">เพิ่มคำเองได้</span><span class="en">Your own word lists</span></h3>
+          <p><span class="th">เพิ่มคำที่อยากให้รู้จัก หรือคำที่ห้ามเปลี่ยน ได้จากหน้าตั้งค่า</span><span class="en">Add words CorLang should know, or text it should never change, in Settings.</span></p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15l10-6"/></svg>
+          <h3><span class="th">เลือกแอปที่ไม่ให้แก้</span><span class="en">Skip chosen apps</span></h3>
+          <p><span class="th">เช่น Terminal หรือโปรแกรมเขียนโค้ด ใส่ไว้ในรายการ แล้ว CorLang จะไม่ยุ่งเลย</span><span class="en">Put apps such as Terminal or a code editor on the list, and CorLang stays out of them.</span></p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <h3><span class="th">อัปเดตปลอดภัย</span><span class="en">Safe updates</span></h3>
+          <p><span class="th">เช็กรุ่นใหม่วันละครั้ง ถามก่อนลงทุกครั้ง และไฟล์อัปเดตต้องมีลายเซ็นที่ถูกต้อง</span><span class="en">Checks once a day, asks before installing, and only accepts updates with the right signature.</span></p>
+        </div>
       </div>
     </div>
   </section>
@@ -251,7 +315,7 @@
 
   <section class="final">
     <h2><span class="th">พิมพ์ต่อได้เลย ไม่ต้องเหลือบดูแป้น</span><span class="en">Type on. Stop checking the keyboard.</span></h2>
-    <p class="sub" style="margin-left:auto;margin-right:auto">
+    <p class="sub">
       <span class="th">ฟรี สำหรับ Mac ชิป Apple silicon · macOS 13 ขึ้นไป</span>
       <span class="en">Free for Apple silicon Macs · macOS 13 or later</span>
     </p>
@@ -280,8 +344,20 @@
     try { localStorage.setItem('lang', l); } catch (e) {}
   });
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  // Each example: the keys as they come out on the wrong layout, and the word CorLang gives.
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && window.matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.btn.primary').forEach(function (b) {
+      b.addEventListener('mousemove', function (e) {
+        var r = b.getBoundingClientRect();
+        var x = (e.clientX - r.left - r.width / 2) / r.width;
+        var y = (e.clientY - r.top - r.height / 2) / r.height;
+        b.style.transform = 'translate(' + (x * 6).toFixed(2) + 'px,' + (y * 4).toFixed(2) + 'px)';
+      });
+      b.addEventListener('mouseleave', function () { b.style.transform = ''; });
+    });
+  }
+  if (reduce) return;
+
   var words = [
     { wrong: 'l;ylfu', right: 'สวัสดี', from: 'ABC', to: 'ไทย' },
     { wrong: 'เนนก', right: 'good', from: 'ไทย', to: 'ABC' },
