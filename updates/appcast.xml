@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+  <channel>
+    <title>CorLang</title>
+    <description>Releases of CorLang.</description>
+    <language>en</language>
+    <item>
+      <title>Version 0.1.1</title>
+      <sparkle:version>2</sparkle:version>
+      <sparkle:shortVersionString>0.1.1</sparkle:shortVersionString>
+      <pubDate>Fri, 04 Dec 2026 03:39:18 +0000</pubDate>
+      <description>&lt;p&gt;&lt;strong&gt;CorLang 0.1.1&lt;/strong&gt; (รุ่นเผยแพร่แรก)&lt;/p&gt;
+&lt;p&gt;แอปช่วยแก้คำที่พิมพ์ผิดภาษา (ไทย/อังกฤษ) บน macOS ทำงานในเครื่องทั้งหมด ไม่ส่งข้อความที่พิมพ์ออกนอกเครื่อง&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;โหมดการทำงาน:&lt;/strong&gt; อัตโนมัติ, แปลงด้วยปุ่มลัดเท่านั้น และปิดชั่วคราว พร้อมปุ่มลัดเลิกทำ (Undo) และแปลงคำปัจจุบัน&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;หน้าต่างตั้งค่า:&lt;/strong&gt; ตั้งค่าทั่วไป, ปุ่มลัด, รายการคำ (คำผู้ใช้/คำที่เก็บไว้), รายการแอปที่ยกเว้น และการเรียนรู้ส่วนบุคคล (บันทึกเฉพาะการตัดสินใจในเครื่อง ไม่ส่งออก)&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;คลังคำจริง:&lt;/strong&gt; ใช้รายการคำภาษาไทยและภาษาอังกฤษชุดจริงสำหรับตรวจจับ&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;อัปเดตในแอป:&lt;/strong&gt; รองรับการตรวจสอบและอัปเดตผ่าน Sparkle (feed บน &lt;code&gt;corlang.pingsovo.com&lt;/code&gt;)&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;ความเสถียรและบันทึก:&lt;/strong&gt; แก้ปัญหาแอปปิดตัวเองเมื่อเปิดหน้าต่างตั้งค่า และเพิ่มไฟล์บันทึกการทำงานในเครื่องที่ &lt;code&gt;~/Library/Logs/CorLang/CorLang.log&lt;/code&gt; (ไม่เก็บข้อความที่พิมพ์)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;&lt;strong&gt;CorLang 0.1.1&lt;/strong&gt; (First published release)&lt;/p&gt;
+&lt;p&gt;Offline Thai/English wrong-layout auto-corrector for macOS. Nothing you type leaves your Mac.&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Modes and hotkeys:&lt;/strong&gt; Automatic, Manual only, and Disabled modes, with hotkeys to undo a conversion or convert the current word.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Settings:&lt;/strong&gt; General, Shortcuts, Words (user and keep lists), Apps, and personal learning controls (kept locally only).&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Word lists:&lt;/strong&gt; Real Thai and English word lists for layout detection.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;In-app updates:&lt;/strong&gt; Check for updates through Sparkle (feed at &lt;code&gt;corlang.pingsovo.com&lt;/code&gt;).&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Fixes and logging:&lt;/strong&gt; Fixed a crash when opening Settings, and added a local log file at &lt;code&gt;~/Library/Logs/CorLang/CorLang.log&lt;/code&gt; (records state and app ids only, never typed text).&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+      <enclosure url="https://github.com/pingsovo/CorLang-releases/releases/download/v0.1.1/CorLang-0.1.1.zip" length="2952502" type="application/octet-stream" sparkle:edSignature="AVQOWuDicKZLca6l/5b7Kv7mlvaG42yuITCIcvOgidy33LEu9OFLhY5zQ+2xbEOMg30h6wz50HoNFkhRZqiECg==" />
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+    </item>
+  </channel>
+</rss>
