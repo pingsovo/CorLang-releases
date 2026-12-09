@@ -5,6 +5,28 @@
     <description>Releases of CorLang.</description>
     <language>en</language>
     <item>
+      <title>Version 0.1.2</title>
+      <sparkle:version>3</sparkle:version>
+      <sparkle:shortVersionString>0.1.2</sparkle:shortVersionString>
+      <pubDate>Wed, 09 Dec 2026 07:59:38 +0000</pubDate>
+      <description>&lt;p&gt;&lt;strong&gt;CorLang 0.1.2&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;ไอคอนไม่กะพริบแล้ว:&lt;/strong&gt; บางครั้งโปรแกรมอื่นในเครื่องเปิดโหมดป้องกันการพิมพ์ของ macOS แป๊บเดียวแล้วปิด ไอคอนเลยสลับเป็นหยุดชั่วคราวไปมา ตอนนี้ไอคอนจะเปลี่ยนก็ต่อเมื่อโหมดนี้เปิดค้างเกิน 0.6 วินาที CorLang ยังหยุดอ่านปุ่มทันทีเหมือนเดิม&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;ข้อความชัดขึ้น:&lt;/strong&gt; เมนูเขียนว่า "หยุดชั่วคราว: ระบบเปิดโหมดป้องกันการพิมพ์" แทน "ช่องรหัสผ่าน" เพราะไม่ได้มาจากช่องรหัสผ่านเสมอไป&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;ไฟล์บันทึก:&lt;/strong&gt; ไม่ทำบรรทัดหายตอนสถานะสลับเร็วๆ&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;&lt;strong&gt;CorLang 0.1.2&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;No more icon flicker:&lt;/strong&gt; another app can turn on macOS secure input for a moment, which made the menu-bar icon flip to Paused and back. The icon now changes only when secure input stays on for more than 0.6 seconds. CorLang still stops reading keys at once.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Clearer wording:&lt;/strong&gt; the menu now says "Paused: secure input is on" instead of naming a password field, since it is not always one.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Log:&lt;/strong&gt; no lines are lost when the state switches quickly.&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+      <enclosure url="https://github.com/pingsovo/CorLang-releases/releases/download/v0.1.2/CorLang-0.1.2.zip" length="2953967" type="application/octet-stream" sparkle:edSignature="BBJhKRl4XkMkZIxLTdKM512MFrU+zxcPF6Pb7ZUZTXtccS+sUyDyin1lvP9ZcwMO7VOqIyV7V/xW9Bq0LvB6DA==" />
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+    </item>
+    <item>
       <title>Version 0.1.1</title>
       <sparkle:version>2</sparkle:version>
       <sparkle:shortVersionString>0.1.1</sparkle:shortVersionString>
