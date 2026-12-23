@@ -5,6 +5,38 @@
     <description>Releases of CorLang.</description>
     <language>en</language>
     <item>
+      <title>Version 0.1.3</title>
+      <sparkle:version>4</sparkle:version>
+      <sparkle:shortVersionString>0.1.3</sparkle:shortVersionString>
+      <pubDate>Wed, 23 Dec 2026 07:12:05 +0000</pubDate>
+      <description>&lt;p&gt;&lt;strong&gt;CorLang 0.1.3&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;หลังอัปเดตต้องให้สิทธิ์ใหม่ 1 ครั้ง:&lt;/strong&gt; รุ่นนี้เปลี่ยนใบรับรองที่ใช้เซ็นแอป macOS จึงมองว่าเป็นแอปใหม่ และ CorLang จะยังไม่ทำงานจนกว่าจะให้สิทธิ์อีกครั้ง&lt;/p&gt;
+&lt;ol&gt;
+  &lt;li&gt;เปิด System Settings → Privacy &amp;amp; Security → Accessibility&lt;/li&gt;
+  &lt;li&gt;เลือก CorLang ในรายการ กดปุ่มลบ (−) แล้วกดบวก (+) เพิ่ม CorLang จากโฟลเดอร์ Applications และเปิดสวิตช์ (Mac อาจถามรหัสผู้ดูแลเครื่อง)&lt;/li&gt;
+  &lt;li&gt;ถ้ายังไม่ทำงาน ปิด CorLang จากเมนูที่ไอคอน แล้วเปิดใหม่&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;ใบรับรองใหม่:&lt;/strong&gt; ไม่มีข้อมูลส่วนตัวของผู้พัฒนาอยู่ในแอปแล้ว&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;ไฟล์บันทึก:&lt;/strong&gt; บรรทัดสรุปตัวเลขความเร็วไม่หายแล้ว ในไฟล์ยังไม่มีข้อความที่พิมพ์เหมือนเดิม&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;&lt;strong&gt;CorLang 0.1.3&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Allow CorLang once more after this update:&lt;/strong&gt; this version is signed with a new certificate, so macOS treats it as a new app. CorLang does not work until you allow it again.&lt;/p&gt;
+&lt;ol&gt;
+  &lt;li&gt;Open System Settings → Privacy &amp;amp; Security → Accessibility.&lt;/li&gt;
+  &lt;li&gt;Select CorLang in the list and click the minus (−) button. Then click plus (+), add CorLang from the Applications folder and turn on its switch. The Mac may ask for an administrator password.&lt;/li&gt;
+  &lt;li&gt;If it still does not work, quit CorLang from its menu-bar icon and open it again.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;New certificate:&lt;/strong&gt; the app no longer carries the developer's personal details.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Log:&lt;/strong&gt; the line with the speed numbers is no longer lost. The log still never holds what you type.&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+      <enclosure url="https://github.com/pingsovo/CorLang-releases/releases/download/v0.1.3/CorLang-0.1.3.zip" length="2936621" type="application/octet-stream" sparkle:edSignature="r88rNtKt1zmzjWpmaEw61SRY65OEZoQpC7F7p7c8ek21or7oBzJEoz/GyXM/akvSk4UoncUZLE2yGGpg3hiVAA==" />
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+    </item>
+    <item>
       <title>Version 0.1.2</title>
       <sparkle:version>3</sparkle:version>
       <sparkle:shortVersionString>0.1.2</sparkle:shortVersionString>
